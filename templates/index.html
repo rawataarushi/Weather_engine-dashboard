@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌤️ Weather Engine - Professional Weather Forecasting & Analytics</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gradient">
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" style="font-size: 1.5rem;">
+                <i class="fas fa-cloud-sun me-2"></i>
+                Weather Engine
+            </a>
+            <span class="navbar-text text-light">
+                <i class="fas fa-chart-line me-1"></i>
+                Professional Weather Forecasting & Data Analytics Dashboard
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid py-4">
+        <!-- Control Panel -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-light border-0">
+                        <h5 class="mb-0">
+                            <i class="fas fa-sliders-h me-2 text-primary"></i>
+                            Weather Controls
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-end">
+                            <div class="col-md-3">
+                                <label for="cityInput" class="form-label fw-semibold">
+                                    <i class="fas fa-map-marker-alt me-1"></i>City Name
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="cityInput" placeholder="Enter city name..." value="New York">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold">
+                                    <i class="fas fa-thermometer-half me-1"></i>Units
+                                </label>
+                                <div class="btn-group d-block" role="group">
+                                    <input type="radio" class="btn-check" name="units" id="metric" value="metric" checked>
+                                    <label class="btn btn-outline-primary btn-sm" for="metric">°C</label>
+
+                                    <input type="radio" class="btn-check" name="units" id="imperial" value="imperial">
+                                    <label class="btn btn-outline-primary btn-sm" for="imperial">°F</label>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="row g-2">
+                                    <div class="col">
+                                        <button class="btn btn-primary btn-lg w-100" id="getCurrentWeather">
+                                            <i class="fas fa-thermometer-three-quarters me-2"></i>Get Weather
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button class="btn btn-success btn-lg w-100" id="getForecast">
+                                            <i class="fas fa-calendar-week me-2"></i>10-Day Forecast
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button class="btn btn-warning btn-lg w-100" id="getAlerts">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>Weather Alerts
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button class="btn btn-info btn-lg w-100" id="saveData">
+                                            <i class="fas fa-download me-2"></i>Save Data
+                                        </button>
+                                    </div>
+                                    <div class="col">
+                                        <button class="btn btn-secondary btn-lg w-100" id="refreshDashboard">
+                                            <i class="fas fa-chart-bar me-2"></i>Dashboard
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <ul class="nav nav-pills nav-justified" id="weatherTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="current-tab" data-bs-toggle="pill" 
+                                data-bs-target="#current" type="button" role="tab">
+                            <i class="fas fa-sun me-2"></i>Current Weather
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="forecast-tab" data-bs-toggle="pill" 
+                                data-bs-target="#forecast" type="button" role="tab">
+                            <i class="fas fa-calendar-alt me-2"></i>10-Day Forecast
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="dashboard-tab" data-bs-toggle="pill" 
+                                data-bs-target="#dashboard" type="button" role="tab">
+                            <i class="fas fa-chart-line me-2"></i>Analytics Dashboard
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="alerts-tab" data-bs-toggle="pill" 
+                                data-bs-target="#alerts" type="button" role="tab">
+                            <i class="fas fa-bell me-2"></i>Weather Alerts
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="search-tab" data-bs-toggle="pill" 
+                                data-bs-target="#search" type="button" role="tab">
+                            <i class="fas fa-search me-2"></i>City Search
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="weatherTabContent">
+            <!-- Current Weather Tab -->
+            <div class="tab-pane fade show active" id="current" role="tabpanel">
+                <div id="currentWeatherContent">
+                    <div class="text-center py-5">
+                        <i class="fas fa-cloud-sun text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="text-muted mt-3">Enter a city name to get current weather</h4>
+                        <p class="text-muted">Real-time weather conditions with detailed metrics</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10-Day Forecast Tab -->
+            <div class="tab-pane fade" id="forecast" role="tabpanel">
+                <div id="forecastContent">
+                    <div class="text-center py-5">
+                        <i class="fas fa-calendar-week text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="text-muted mt-3">Click "10-Day Forecast" to see extended predictions</h4>
+                        <p class="text-muted">Detailed weather forecasts for the next 10 days</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Dashboard Tab -->
+            <div class="tab-pane fade" id="dashboard" role="tabpanel">
+                <div id="dashboardContent">
+                    <div class="mb-4">
+                        <h4 class="text-center mb-4">
+                            <i class="fas fa-chart-line me-2 text-primary"></i>
+                            Weather Analytics Dashboard
+                        </h4>
+                        <p class="text-center text-muted">Visualize weather data with interactive charts and insights</p>
+                    </div>
+
+                    <!-- Dashboard Stats Cards -->
+                    <div class="row mb-4" id="dashboardStats">
+                        <div class="col-md-3">
+                            <div class="card stats-card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-thermometer-half fa-2x mb-2"></i>
+                                    <h5 class="card-title">Current Temp</h5>
+                                    <h3 id="statCurrentTemp">--°</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stats-card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-tint fa-2x mb-2"></i>
+                                    <h5 class="card-title">Humidity</h5>
+                                    <h3 id="statHumidity">--%</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stats-card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-wind fa-2x mb-2"></i>
+                                    <h5 class="card-title">Wind Speed</h5>
+                                    <h3 id="statWindSpeed">-- m/s</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stats-card bg-warning text-white">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-compress-arrows-alt fa-2x mb-2"></i>
+                                    <h5 class="card-title">Pressure</h5>
+                                    <h3 id="statPressure">-- hPa</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-chart-line me-2"></i>Temperature Trend (10 Days)
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="temperatureChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-chart-bar me-2"></i>Weather Conditions Distribution
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="conditionsChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-chart-area me-2"></i>Humidity & Pressure Trends
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="humidityPressureChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-chart-pie me-2"></i>Wind Speed Analysis
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="windChart" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Insights -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-lightbulb me-2"></i>Weather Insights & Analytics
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="weatherInsights">
+                                        <div class="text-center text-muted py-4">
+                                            <i class="fas fa-chart-line" style="font-size: 2rem;"></i>
+                                            <p class="mt-2">Get weather data to generate insights and analytics</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Alerts Tab -->
+            <div class="tab-pane fade" id="alerts" role="tabpanel">
+                <div id="alertsContent">
+                    <div class="text-center py-5">
+                        <i class="fas fa-shield-alt text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="text-muted mt-3">Click "Weather Alerts" to check for warnings</h4>
+                        <p class="text-muted">Real-time severe weather alerts and warnings</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- City Search Tab -->
+            <div class="tab-pane fade" id="search" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-globe me-2 text-primary"></i>
+                            Search Cities Worldwide
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="searchInput" placeholder="Search for cities...">
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary btn-lg w-100" id="searchCities">
+                                    <i class="fas fa-search me-2"></i>Search Cities
+                                </button>
+                            </div>
+                        </div>
+                        <div id="searchResults">
+                            <div class="text-center text-muted">
+                                <i class="fas fa-map-marked-alt" style="font-size: 2rem;"></i>
+                                <p class="mt-2">Enter a search term to find cities worldwide</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card bg-light border-0">
+                    <div class="card-body py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span id="statusMessage" class="text-muted">
+                                    <i class="fas fa-rocket me-2"></i>Ready - Enter a city name to get weather data
+                                </span>
+                            </div>
+                            <div>
+                                <span id="apiStatus" class="badge bg-secondary">
+                                    <i class="fas fa-sync-alt fa-spin me-1"></i>Checking APIs...
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-body text-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px;">
+                    <div class="mb-3">
+                        <div class="spinner-border text-light" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <h6 class="mb-0 fw-bold" id="loadingText">Loading weather data...</h6>
+                    <p class="mb-0 mt-2 opacity-75 small">Please wait, fetching data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/weather.js') }}"></script>
+
+    <!-- Modal cleanup script -->
+    <script>
+        // Clean up any stuck modals on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const modals = document.querySelectorAll('.modal.show');
+                modals.forEach(modal => {
+                    modal.classList.remove('show');
+                    modal.style.display = 'none';
+                });
+
+                const backdrops = document.querySelectorAll('.modal-backdrop');
+                backdrops.forEach(backdrop => backdrop.remove());
+
+                document.body.classList.remove('modal-open');
+                document.body.style.overflow = '';
+                document.body.style.paddingRight = '';
+            }, 1000);
+        });
+
+        // Handle escape key to force close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const loadingModal = document.getElementById('loadingModal');
+                if (loadingModal && loadingModal.classList.contains('show')) {
+                    loadingModal.classList.remove('show');
+                    loadingModal.style.display = 'none';
+                    document.body.classList.remove('modal-open');
+
+                    const backdrop = document.querySelector('.modal-backdrop');
+                    if (backdrop) backdrop.remove();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

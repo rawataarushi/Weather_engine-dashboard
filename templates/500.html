@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Server Error | Weather Engine Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gradient">
+    <div class="container-fluid d-flex align-items-center justify-content-center min-vh-100">
+        <div class="text-center">
+            <div class="card border-0 shadow-lg" style="max-width: 500px;">
+                <div class="card-body p-5">
+                    <i class="fas fa-cloud-bolt text-danger mb-4" style="font-size: 5rem;"></i>
+                    <h1 class="display-4 fw-bold text-danger mb-3">500</h1>
+                    <h3 class="mb-4">Server Error</h3>
+                    <p class="text-muted mb-4">
+                        A temporary storm hit our analytics servers! Something went wrong on our end. 
+                        Our weather dashboard system is working to resolve the issue.
+                    </p>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-refresh me-2"></i>Try Again
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
